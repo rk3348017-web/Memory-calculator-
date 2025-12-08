@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Unit Converter & Quiz</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 10px;
+        background-color: #f9f9f9;
+    }
+    .container {
+        max-width: 450px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 0 10px gray;
+    }
+    input, select, button {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 5px;
+        border: 1px solid gray;
+    }
+    button {
+        background: #0B74DA;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+    }
+    button:hover { background: #094b8e; }
+    .result {
+        background: #e8ffe6;
+        padding: 10px;
+        border-left: 5px solid green;
+        margin-top: 10px;
+        display: none;
+    }
+    footer {
+        text-align: center;
+        font-weight: bold;
+        color: green;
+        margin-top: 15px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>📌 Memory Unit Converter (All Units)</h2>
+
+    <label>Enter Number:</label>
+    <input type="number" id="value" placeholder="Enter value" required>
+
+    <label>Select Unit:</label>
+    <select id="fromUnit">
+        <option value="bit">Bit</option>
+        <option value="byte">Byte</option>
+        <option value="kb">KB</option>
+        <option value="mb">MB</option>
+        <option value="gb">GB</option>
+    </select>
+
+    <button onclick="convertAll()">Convert to All Units</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<br>
+
+<div class="container">
+    <h2>🎯 Quiz on Memory Units</h2>
+
+    <p><b>Q1. 1 Byte = ?</b></p>
+    <select id="q1">
+        <option value="wrong">4 bits</option>
+        <option value="correct">8 bits</option>
+        <option value="wrong">16 bits</option>
+    </select>
+
+    <p><b>Q2. 1 KB = ?</b></p>
+    <select id="q2">
+        <option value="wrong">500 bytes</option>
+        <option value="correct">1024 bytes</option>
+        <option value="wrong">1000 bytes</option>
+    </select>
+
+    <button onclick="checkQuiz()">Submit Quiz</button>
+    
+    <div class="result" id="quizResult"></div>
+</div>
+
+<footer>Created by <b>Rajwinder Kaur</b><br>Computer Faculty, <b>GSSS Harike</b></footer>
+
+<script>
+function getFactor(unit) {
+    switch(unit) {
+        case "bit": return 1;
+        case "byte": return 8;
+        case "kb": return 8 * 1024;
+        case "mb": return 8 * 1024 * 1024;
+        case "gb": return 8 * 1024 * 1024 * 1024;
+    }
+}
+
+function convertAll() {
+    let val = document.getElementById("value").value;
+    let fromU = document.getElementById("fromUnit").value;
+    if(val === "") {
+        alert("Please enter a value!");
+        return;
+    }
+
+    let bits = val * getFactor(fromU);
+    let bytes = bits / 8;
+    let kb = bytes / 1024;
+    let mb = kb / 1024;
+    let gb = mb / 1024;
+
+    document.getElementById("result").innerHTML = `
+        <b>Converted Values:</b><br><br>
+        Bits: <b>${bits}</b><br>
+        Bytes: <b>${bytes}</b><br>
+        KB: <b>${kb}</b><br>
+        MB: <b>${mb}</b><br>
+        GB: <b>${gb}</b>
+    `;
+    document.getElementById("result").style.display = "block";
+}
+
+function checkQuiz() {
+    let score = 0;
+    if(document.getElementById("q1").value === "correct") score++;
+    if(document.getElementById("q2").value === "correct") score++;
+
+    document.getElementById("quizResult").innerHTML = `<b>Your Score: ${score}/2</b>`;
+    document.getElementById("quizResult").style.display = "block";
+}
+</script>
+
+</body>
+</html>
